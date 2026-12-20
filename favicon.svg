@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo ArchiMesure Maroc — Terrain et pied à coulisse">
+  <!-- Fond (supprimer ce rect pour une version transparente) -->
+  <rect id="background" width="512" height="512" fill="#0B1526"/>
+
+  <!-- Pied à coulisse (Blanc #FFFFFF) -->
+  <g id="caliper" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Corps principal + mâchoire fixe gauche -->
+    <path d="M 106 122 L 116 122 L 126 164 L 126 174 L 438 174 L 438 212 L 126 212 L 126 312 L 114 300 L 92 222 L 92 166 L 106 162 Z"/>
+    <!-- Mâchoire mobile supérieure (bec intérieur) -->
+    <path d="M 306 174 L 324 122 L 334 122 L 334 166 L 344 166 L 344 174"/>
+    <!-- Mâchoire mobile inférieure (bec extérieur) -->
+    <path d="M 344 224 L 344 312 L 356 300 L 378 224"/>
+    <!-- Vis de blocage supérieure -->
+    <path d="M 380 162 L 380 152 M 388 162 L 388 152"/>
+    <rect x="372" y="144" width="24" height="8" rx="1.5" fill="#0B1526"/>
+    <!-- Glissière supérieure du curseur -->
+    <rect x="344" y="162" width="78" height="20" rx="2" fill="#0B1526"/>
+    <!-- Glissière inférieure du curseur (vernier) -->
+    <rect x="344" y="204" width="78" height="20" rx="2" fill="#0B1526"/>
+    <!-- Ergot / molette pouce -->
+    <path d="M 392 224 A 11 11 0 0 0 414 224"/>
+  </g>
+
+  <!-- Parcelle de terrain / Plan cadastral (Or #E3A93A) -->
+  <g id="land-parcel">
+    <!-- Cloisons / divisions internes du plan -->
+    <g fill="none" stroke="#E3A93A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Axe longitudinal principal -->
+      <line x1="163.1" y1="270.5" x2="306.9" y2="353.5"/>
+      <!-- Axe transversal principal -->
+      <line x1="238.9" y1="254.2" x2="186.9" y2="344.2"/>
+      <!-- Division secondaire droite haute -->
+      <line x1="286.0" y1="281.4" x2="260.0" y2="326.4"/>
+      <!-- Division secondaire droite basse -->
+      <line x1="260.0" y1="326.4" x2="234.0" y2="371.5"/>
+    </g>
+
+    <!-- Contour principal de la parcelle -->
+    <polygon
+      points="189.1,225.5 332.9,308.5 280.9,398.5 137.1,315.5"
+      fill="none"
+      stroke="#E3A93A"
+      stroke-width="6.5"
+      stroke-linejoin="round"/>
+
+    <!-- 4 bornes d'angles -->
+    <g fill="#E3A93A">
+      <circle cx="189.1" cy="225.5" r="8"/>
+      <circle cx="332.9" cy="308.5" r="8"/>
+      <circle cx="280.9" cy="398.5" r="8"/>
+      <circle cx="137.1" cy="315.5" r="8"/>
+    </g>
+  </g>
+</svg>
