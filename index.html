@@ -32,8 +32,40 @@
 
   <title>ArchiMesure Maroc</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Attente : le pied à coulisse du logo mesure la parcelle qui tourne. Animations CSS de « transform » seulement : elles
+       continuent pendant que Dart calcule. Montrée au démarrage puis par lib/core/fond_web.dart. -->
+  <style>
+    #attente{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(241,245,249,.72);font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+    #attente[hidden]{display:none}
+    #attente .carte{background:#0B1526;color:#fff;border-radius:20px;padding:18px 28px 20px;text-align:center;box-shadow:0 18px 50px rgba(11,21,38,.35)}
+    #attente .logo{position:relative;width:150px;height:150px;margin:0 auto 10px}
+    #attente .logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+    #attente .machoire{animation:am-m 3.6s linear infinite}
+    #attente .parcelle{transform-origin:41.76% 63.83%;animation:am-p 3.6s linear infinite}
+    @keyframes am-m{0.00%{transform:translateX(0.00%)}2.78%{transform:translateX(-0.04%)}5.56%{transform:translateX(-0.47%)}8.33%{transform:translateX(-1.29%)}11.11%{transform:translateX(-2.50%)}13.89%{transform:translateX(-4.09%)}16.67%{transform:translateX(-6.05%)}19.44%{transform:translateX(-8.35%)}22.22%{transform:translateX(-10.99%)}25.00%{transform:translateX(-13.93%)}27.78%{transform:translateX(-17.17%)}30.56%{transform:translateX(-20.68%)}33.33%{transform:translateX(-24.42%)}36.11%{transform:translateX(-20.68%)}38.89%{transform:translateX(-17.17%)}41.67%{transform:translateX(-13.93%)}44.44%{transform:translateX(-10.99%)}47.22%{transform:translateX(-8.35%)}50.00%{transform:translateX(-6.05%)}52.78%{transform:translateX(-4.09%)}55.56%{transform:translateX(-2.50%)}58.33%{transform:translateX(-1.29%)}61.11%{transform:translateX(-0.47%)}63.89%{transform:translateX(-0.04%)}66.67%{transform:translateX(0.00%)}69.44%{transform:translateX(-0.36%)}72.22%{transform:translateX(-1.11%)}75.00%{transform:translateX(-2.25%)}77.78%{transform:translateX(-3.77%)}80.56%{transform:translateX(-5.66%)}83.33%{transform:translateX(-7.90%)}86.11%{transform:translateX(-5.66%)}88.89%{transform:translateX(-3.77%)}91.67%{transform:translateX(-2.25%)}94.44%{transform:translateX(-1.11%)}97.22%{transform:translateX(-0.36%)}100.00%{transform:translateX(0.00%)}}
+    @keyframes am-p{0.00%{transform:translateX(0.00%) rotate(0.0deg)}2.78%{transform:translateX(-0.02%) rotate(5.0deg)}5.56%{transform:translateX(-0.23%) rotate(10.0deg)}8.33%{transform:translateX(-0.65%) rotate(15.0deg)}11.11%{transform:translateX(-1.25%) rotate(20.0deg)}13.89%{transform:translateX(-2.05%) rotate(25.0deg)}16.67%{transform:translateX(-3.02%) rotate(30.0deg)}19.44%{transform:translateX(-4.17%) rotate(35.0deg)}22.22%{transform:translateX(-5.49%) rotate(40.0deg)}25.00%{transform:translateX(-6.97%) rotate(45.0deg)}27.78%{transform:translateX(-8.59%) rotate(50.0deg)}30.56%{transform:translateX(-10.34%) rotate(55.0deg)}33.33%{transform:translateX(-12.21%) rotate(60.0deg)}36.11%{transform:translateX(-10.34%) rotate(65.0deg)}38.89%{transform:translateX(-8.59%) rotate(70.0deg)}41.67%{transform:translateX(-6.97%) rotate(75.0deg)}44.44%{transform:translateX(-5.49%) rotate(80.0deg)}47.22%{transform:translateX(-4.17%) rotate(85.0deg)}50.00%{transform:translateX(-3.02%) rotate(90.0deg)}52.78%{transform:translateX(-2.05%) rotate(95.0deg)}55.56%{transform:translateX(-1.25%) rotate(100.0deg)}58.33%{transform:translateX(-0.65%) rotate(105.0deg)}61.11%{transform:translateX(-0.23%) rotate(110.0deg)}63.89%{transform:translateX(-0.02%) rotate(115.0deg)}66.67%{transform:translateX(0.00%) rotate(120.0deg)}69.44%{transform:translateX(-0.18%) rotate(125.0deg)}72.22%{transform:translateX(-0.56%) rotate(130.0deg)}75.00%{transform:translateX(-1.13%) rotate(135.0deg)}77.78%{transform:translateX(-1.89%) rotate(140.0deg)}80.56%{transform:translateX(-2.83%) rotate(145.0deg)}83.33%{transform:translateX(-3.95%) rotate(150.0deg)}86.11%{transform:translateX(-2.83%) rotate(155.0deg)}88.89%{transform:translateX(-1.89%) rotate(160.0deg)}91.67%{transform:translateX(-1.13%) rotate(165.0deg)}94.44%{transform:translateX(-0.56%) rotate(170.0deg)}97.22%{transform:translateX(-0.18%) rotate(175.0deg)}100.00%{transform:translateX(0.00%) rotate(180.0deg)}}
+  </style>
 </head>
 <body>
+  <div id="attente" role="status" aria-live="polite">
+    <div class="carte">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="78 72 376 376"><g fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M106 122 116 122 126 164 126 174 438 174 438 212 126 212 126 312 114 300 92 222 92 166 106 162Z"/></g></svg>
+        <svg viewBox="78 72 376 376" class="machoire"><g fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M306 174 324 122 334 122 334 166 344 166 344 174M344 224 344 312 356 300 378 224M380 162V152M388 162V152"/><g fill="#0B1526"><rect x="372" y="144" width="24" height="8" rx="1.5"/><rect x="344" y="162" width="78" height="20" rx="2"/><rect x="344" y="204" width="78" height="20" rx="2"/></g><path d="M392 224A11 11 0 0 0 414 224"/></g></svg>
+        <svg viewBox="78 72 376 376" class="parcelle"><g> <g fill="none" stroke="#E3A93A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"> <line x1="163.1" y1="270.5" x2="306.9" y2="353.5"/> <line x1="238.9" y1="254.2" x2="186.9" y2="344.2"/> <line x1="286.0" y1="281.4" x2="260.0" y2="326.4"/> <line x1="260.0" y1="326.4" x2="234.0" y2="371.5"/> </g> <polygon points="189.1,225.5 332.9,308.5 280.9,398.5 137.1,315.5" fill="none" stroke="#E3A93A" stroke-width="6.5" stroke-linejoin="round"/> <g fill="#E3A93A"> <circle cx="189.1" cy="225.5" r="8"/> <circle cx="332.9" cy="308.5" r="8"/> <circle cx="280.9" cy="398.5" r="8"/> <circle cx="137.1" cy="315.5" r="8"/> </g> </g></svg>
+      </div>
+      <div id="attente-texte">Ouverture d’ArchiMesure…</div>
+    </div>
+  </div>
+  <script>
+    window.amAttente = function (texte) {
+      var e = document.getElementById('attente');
+      if (texte) { document.getElementById('attente-texte').textContent = texte; e.hidden = false; } else { e.hidden = true; }
+    };
+    window.addEventListener('flutter-first-frame', function () { window.amAttente(null); });
+  </script>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
