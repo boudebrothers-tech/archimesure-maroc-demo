@@ -18,44 +18,73 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="ArchiMesure Maroc — mesure de plans, CUS/COS et réglementation de la construction au Maroc.">
+  <meta name="description" content="Archi 1.618 — mesure de plans, CUS/COS et réglementation de la construction au Maroc.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ArchiMesure Maroc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Archi 1.618">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>ArchiMesure Maroc</title>
+  <title>Archi 1.618</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Attente : le pied à coulisse du logo mesure la parcelle qui tourne. Animations CSS de « transform » seulement : elles
-       continuent pendant que Dart calcule. Montrée au démarrage puis par lib/core/fond_web.dart. -->
+  <!-- Attente : le carré du logo se trace puis sa porte s'ouvre. Animations CSS de « transform » et « opacity » seulement : elles
+       continuent pendant que Dart calcule. Montrée au démarrage puis par lib/core/fond_web.dart ; mêmes temps que LogoAnime. -->
   <style>
-    #attente{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(241,245,249,.72);font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+    #attente{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(244,242,242,.72);font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
     #attente[hidden]{display:none}
-    #attente .carte{background:#0B1526;color:#fff;border-radius:20px;padding:18px 28px 20px;text-align:center;box-shadow:0 18px 50px rgba(11,21,38,.35)}
-    #attente .logo{position:relative;width:150px;height:150px;margin:0 auto 10px}
-    #attente .logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
-    #attente .machoire{animation:am-m 3.6s linear infinite}
-    #attente .parcelle{transform-origin:41.76% 63.83%;animation:am-p 3.6s linear infinite}
-    @keyframes am-m{0.00%{transform:translateX(0.00%)}2.78%{transform:translateX(-0.04%)}5.56%{transform:translateX(-0.47%)}8.33%{transform:translateX(-1.29%)}11.11%{transform:translateX(-2.50%)}13.89%{transform:translateX(-4.09%)}16.67%{transform:translateX(-6.05%)}19.44%{transform:translateX(-8.35%)}22.22%{transform:translateX(-10.99%)}25.00%{transform:translateX(-13.93%)}27.78%{transform:translateX(-17.17%)}30.56%{transform:translateX(-20.68%)}33.33%{transform:translateX(-24.42%)}36.11%{transform:translateX(-20.68%)}38.89%{transform:translateX(-17.17%)}41.67%{transform:translateX(-13.93%)}44.44%{transform:translateX(-10.99%)}47.22%{transform:translateX(-8.35%)}50.00%{transform:translateX(-6.05%)}52.78%{transform:translateX(-4.09%)}55.56%{transform:translateX(-2.50%)}58.33%{transform:translateX(-1.29%)}61.11%{transform:translateX(-0.47%)}63.89%{transform:translateX(-0.04%)}66.67%{transform:translateX(0.00%)}69.44%{transform:translateX(-0.36%)}72.22%{transform:translateX(-1.11%)}75.00%{transform:translateX(-2.25%)}77.78%{transform:translateX(-3.77%)}80.56%{transform:translateX(-5.66%)}83.33%{transform:translateX(-7.90%)}86.11%{transform:translateX(-5.66%)}88.89%{transform:translateX(-3.77%)}91.67%{transform:translateX(-2.25%)}94.44%{transform:translateX(-1.11%)}97.22%{transform:translateX(-0.36%)}100.00%{transform:translateX(0.00%)}}
-    @keyframes am-p{0.00%{transform:translateX(0.00%) rotate(0.0deg)}2.78%{transform:translateX(-0.02%) rotate(5.0deg)}5.56%{transform:translateX(-0.23%) rotate(10.0deg)}8.33%{transform:translateX(-0.65%) rotate(15.0deg)}11.11%{transform:translateX(-1.25%) rotate(20.0deg)}13.89%{transform:translateX(-2.05%) rotate(25.0deg)}16.67%{transform:translateX(-3.02%) rotate(30.0deg)}19.44%{transform:translateX(-4.17%) rotate(35.0deg)}22.22%{transform:translateX(-5.49%) rotate(40.0deg)}25.00%{transform:translateX(-6.97%) rotate(45.0deg)}27.78%{transform:translateX(-8.59%) rotate(50.0deg)}30.56%{transform:translateX(-10.34%) rotate(55.0deg)}33.33%{transform:translateX(-12.21%) rotate(60.0deg)}36.11%{transform:translateX(-10.34%) rotate(65.0deg)}38.89%{transform:translateX(-8.59%) rotate(70.0deg)}41.67%{transform:translateX(-6.97%) rotate(75.0deg)}44.44%{transform:translateX(-5.49%) rotate(80.0deg)}47.22%{transform:translateX(-4.17%) rotate(85.0deg)}50.00%{transform:translateX(-3.02%) rotate(90.0deg)}52.78%{transform:translateX(-2.05%) rotate(95.0deg)}55.56%{transform:translateX(-1.25%) rotate(100.0deg)}58.33%{transform:translateX(-0.65%) rotate(105.0deg)}61.11%{transform:translateX(-0.23%) rotate(110.0deg)}63.89%{transform:translateX(-0.02%) rotate(115.0deg)}66.67%{transform:translateX(0.00%) rotate(120.0deg)}69.44%{transform:translateX(-0.18%) rotate(125.0deg)}72.22%{transform:translateX(-0.56%) rotate(130.0deg)}75.00%{transform:translateX(-1.13%) rotate(135.0deg)}77.78%{transform:translateX(-1.89%) rotate(140.0deg)}80.56%{transform:translateX(-2.83%) rotate(145.0deg)}83.33%{transform:translateX(-3.95%) rotate(150.0deg)}86.11%{transform:translateX(-2.83%) rotate(155.0deg)}88.89%{transform:translateX(-1.89%) rotate(160.0deg)}91.67%{transform:translateX(-1.13%) rotate(165.0deg)}94.44%{transform:translateX(-0.56%) rotate(170.0deg)}97.22%{transform:translateX(-0.18%) rotate(175.0deg)}100.00%{transform:translateX(0.00%) rotate(180.0deg)}}
+    #attente .carte{background:#fff;color:#231F20;border-radius:20px;padding:26px 30px 20px;text-align:center;box-shadow:0 18px 50px rgba(35,31,32,.22)}
+    #attente .logo{position:relative;width:112px;height:112px;margin:0 auto 16px;animation:am-fin 2.6s linear infinite}
+    #attente .logo i{position:absolute;background:#231F20;border-radius:4px;animation:2.6s linear infinite;will-change:transform}
+    #attente .logo .t1{left:65px;top:0;width:47px;height:7.4px;transform-origin:0 50%;animation-name:am-1}
+    #attente .logo .t2{right:0;top:0;width:7.4px;height:112px;transform-origin:50% 0;animation-name:am-2}
+    #attente .logo .t3{left:0;bottom:0;width:112px;height:7.4px;transform-origin:100% 50%;animation-name:am-3}
+    #attente .logo .t4{left:0;top:0;width:7.4px;height:112px;transform-origin:50% 100%;animation-name:am-4}
+    #attente .logo .t5{left:0;top:0;width:47.6px;height:7.4px;transform-origin:0 50%;animation-name:am-5}
+    #attente .logo .p{left:40.2px;top:0;width:42.5px;height:7.4px;background:#DA1C5C;transform-origin:3.7px 50%;animation-name:am-p}
+    @keyframes am-1{0%{transform:scaleX(0);animation-timing-function:ease-in-out}8%,100%{transform:none}}
+    @keyframes am-2{0%,8%{transform:scaleY(0);animation-timing-function:ease-in-out}24%,100%{transform:none}}
+    @keyframes am-3{0%,24%{transform:scaleX(0);animation-timing-function:ease-in-out}40%,100%{transform:none}}
+    @keyframes am-4{0%,40%{transform:scaleY(0);animation-timing-function:ease-in-out}56%,100%{transform:none}}
+    @keyframes am-5{0%,56%{transform:scaleX(0);animation-timing-function:ease-in-out}64%,100%{transform:none}}
+    @keyframes am-p{0%,62%{transform:rotate(0) scaleX(0)}66%{transform:rotate(0) scaleX(.76);animation-timing-function:ease-in-out}80%,100%{transform:rotate(45deg) scaleX(1)}}
+    @keyframes am-fin{0%,92%{opacity:1}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){#attente .logo,#attente .logo i{animation:none!important}#attente .logo .p{transform:rotate(45deg)}}
+    #ouverture{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#231F20;color:#D2CCCD;font:400 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.4px;text-align:center;transition:opacity .4s ease-out}
+    #ouverture.fin{opacity:0;pointer-events:none}
+    #ouverture .logo{position:relative;width:150px;height:150px;margin-bottom:30px}
+    #ouverture .logo i{position:absolute;background:#fff;border-radius:5px;animation:2.6s linear both}
+    #ouverture .t1{left:87px;top:0;width:63px;height:9.9px;transform-origin:0 50%;animation-name:am-1}
+    #ouverture .t2{right:0;top:0;width:9.9px;height:150px;transform-origin:50% 0;animation-name:am-2}
+    #ouverture .t3{left:0;bottom:0;width:150px;height:9.9px;transform-origin:100% 50%;animation-name:am-3}
+    #ouverture .t4{left:0;top:0;width:9.9px;height:150px;transform-origin:50% 100%;animation-name:am-4}
+    #ouverture .t5{left:0;top:0;width:63.8px;height:9.9px;transform-origin:0 50%;animation-name:am-5}
+    #ouverture .logo i{animation-duration:1.6s}
+    #ouverture .logo .p{left:53.8px;top:0;width:56.9px;height:9.9px;background:#DA1C5C;transform-origin:4.95px 50%;animation:am-p 1.6s linear both,am-bat 2.4s ease-in-out 2.6s infinite}
+    #ouverture svg{position:absolute;inset:0;width:100%;height:100%;fill:#DA1C5C;animation:am-la .5s ease-out .95s both}
+    #ouverture p{margin:0;animation:am-la .5s ease-out 1.2s both}
+    #ouverture-texte{min-height:20px;margin-top:14px;color:#fff;font-weight:600}
+    @keyframes am-la{from{opacity:0}to{opacity:1}}
+    @keyframes am-bat{0%,100%{transform:rotate(45deg)}50%{transform:rotate(0)}}
+    @media (prefers-reduced-motion:reduce){#ouverture *{animation:none!important}#ouverture .logo .p{transform:rotate(45deg)}}
   </style>
 </head>
 <body>
-  <div id="attente" role="status" aria-live="polite">
+  <!-- Écran de départ : même dessin que lib/core/ouverture.dart -->
+  <div id="ouverture" role="status" aria-live="polite">
+    <div class="logo" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="t5"></i><i class="p"></i><svg viewBox="141.9 211.1 318.6 318.6"><path d="M186.1,456.3v-93.1h15.5v93.1h-15.5Z"/><path d="M217.1,456.3v-15.5h15.5v15.5h-15.5Z"/><path d="M248.1,440.8v-62.1h15.5v15.5h31v15.5h-31v31h-15.5ZM263.7,378.7v-15.5h46.5v15.5h-46.5ZM263.7,456.3v-15.5h31v15.5h-31ZM294.7,440.8v-31h15.5v31h-15.5Z"/><path d="M325.7,456.3v-93.1h15.5v93.1h-15.5Z"/><path d="M356.8,394.2v-15.5h15.5v15.5h-15.5ZM356.8,440.8v-31h15.5v31h-15.5ZM372.3,378.7v-15.5h31v15.5h-31ZM372.3,409.7v-15.5h31v15.5h-31ZM372.3,456.3v-15.5h31v15.5h-31ZM403.3,394.2v-15.5h15.5v15.5h-15.5ZM403.3,440.8v-31h15.5v31h-15.5Z"/></svg></div>
+    <p>created by LLWI limited company</p>
+    <div id="ouverture-texte"></div>
+  </div>
+  <div id="attente" role="status" aria-live="polite" hidden>
     <div class="carte">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="78 72 376 376"><g fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M106 122 116 122 126 164 126 174 438 174 438 212 126 212 126 312 114 300 92 222 92 166 106 162Z"/></g></svg>
-        <svg viewBox="78 72 376 376" class="machoire"><g fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M306 174 324 122 334 122 334 166 344 166 344 174M344 224 344 312 356 300 378 224M380 162V152M388 162V152"/><g fill="#0B1526"><rect x="372" y="144" width="24" height="8" rx="1.5"/><rect x="344" y="162" width="78" height="20" rx="2"/><rect x="344" y="204" width="78" height="20" rx="2"/></g><path d="M392 224A11 11 0 0 0 414 224"/></g></svg>
-        <svg viewBox="78 72 376 376" class="parcelle"><g> <g fill="none" stroke="#E3A93A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"> <line x1="163.1" y1="270.5" x2="306.9" y2="353.5"/> <line x1="238.9" y1="254.2" x2="186.9" y2="344.2"/> <line x1="286.0" y1="281.4" x2="260.0" y2="326.4"/> <line x1="260.0" y1="326.4" x2="234.0" y2="371.5"/> </g> <polygon points="189.1,225.5 332.9,308.5 280.9,398.5 137.1,315.5" fill="none" stroke="#E3A93A" stroke-width="6.5" stroke-linejoin="round"/> <g fill="#E3A93A"> <circle cx="189.1" cy="225.5" r="8"/> <circle cx="332.9" cy="308.5" r="8"/> <circle cx="280.9" cy="398.5" r="8"/> <circle cx="137.1" cy="315.5" r="8"/> </g> </g></svg>
-      </div>
-      <div id="attente-texte">Ouverture d’ArchiMesure…</div>
+      <div class="logo" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="t5"></i><i class="p"></i></div>
+      <div id="attente-texte"></div>
     </div>
   </div>
   <script>
@@ -63,7 +92,36 @@
       var e = document.getElementById('attente');
       if (texte) { document.getElementById('attente-texte').textContent = texte; e.hidden = false; } else { e.hidden = true; }
     };
-    window.addEventListener('flutter-first-frame', function () { window.amAttente(null); });
+    // Téléchargement coupé : une nouvelle tentative toute seule, puis un bouton. L'écran d'ouverture ne reste jamais bloqué sans rien dire.
+    (function () {
+      var ouvert = false, essais = 0;
+      try { essais = +(sessionStorage.getItem('am-essais') || 0); } catch (_) {}
+      function noter(n) { try { sessionStorage.setItem('am-essais', n); return true; } catch (_) { return false; } }
+      function relancer() { noter(0); location.reload(); }
+      function dire(t) {
+        if (ouvert) return;
+        document.getElementById('ouverture-texte').textContent = t;
+        if (document.getElementById('am-relance')) return;
+        var b = document.createElement('button');
+        b.id = 'am-relance'; b.type = 'button'; b.textContent = 'Réessayer'; b.onclick = relancer;
+        b.style.cssText = 'margin-top:14px;min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#DA1C5C;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer';
+        document.getElementById('ouverture').appendChild(b);
+      }
+      function coupe() {
+        if (ouvert) return;
+        if (essais < 2 && navigator.onLine !== false && noter(essais + 1)) setTimeout(function () { location.reload(); }, 800);
+        else dire(navigator.onLine === false ? 'Pas de connexion internet.' : 'Le téléchargement a été coupé.');
+      }
+      window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') coupe(); }, true);
+      setTimeout(function () { dire('L’ouverture est longue : connexion lente ?'); }, 40000);
+      window.addEventListener('flutter-first-frame', function () {
+        ouvert = true;
+        noter(0);
+        // Le logo finit de se tracer avant de laisser la place à l'app.
+        var o = document.getElementById('ouverture');
+        setTimeout(function () { o.className = 'fin'; setTimeout(function () { o.remove(); }, 450); }, Math.max(0, 2800 - performance.now()));
+      });
+    })();
   </script>
 
   <!--

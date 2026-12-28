@@ -1,11 +1,11 @@
 {
-    "name": "ArchiMesure Maroc",
-    "short_name": "ArchiMesure",
+    "name": "Archi 1.618",
+    "short_name": "Archi 1.618",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0B1526",
-    "theme_color": "#0B1526",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FFFFFF",
+    "description": "Plans, mesures, 3D et réglementation pour les architectes du Maroc.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
